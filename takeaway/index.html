@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Copy the prompt | AI Made Practical</title>
+<style>
+  :root{--navy:#152149;--teal:#008F8B;--mint:#E8F6F3;--cream:#FAF9F6;--text:#334155}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--text);font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.6}
+  .wrap{max-width:600px;margin:0 auto;padding:32px 20px 48px}
+  .label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0}
+  h1{color:var(--navy);font-size:28px;line-height:1.25;margin:4px 0 8px}
+  p{margin:0 0 16px}
+  .box{background:var(--mint);border-top:4px solid #2CCDC1;padding:24px 20px;margin:24px 0}
+  .prompt{background:#fff;border-left:4px solid var(--teal);padding:14px 16px;color:var(--navy);font-size:17px;margin:12px 0 18px}
+  button{background:var(--navy);color:#fff;border:0;border-radius:4px;padding:14px 24px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+  button:hover{background:#0e1735}
+  button:focus-visible{outline:3px solid #2CCDC1;outline-offset:2px}
+  #msg{display:inline-block;margin-left:12px;color:var(--teal);font-weight:600}
+  .note{font-size:14px}
+  a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="label">Issue 01 &middot; AI Made Practical</p>
+  <h1>Your own personal tech support assistant</h1>
+  <p>Tap the button, then paste it into ChatGPT (or any AI assistant) along with your screenshot.</p>
+
+  <div class="box">
+    <p class="label" style="color:var(--navy)">Your prompt</p>
+    <div class="prompt" id="prompt">Look at my screenshot and help me with [explain what you're trying to do]. Guide me one step at a time. Tell me exactly what to click on and wait for me to confirm I've done it before giving me the next step. Don't assume I have any technical knowledge.</div>
+    <button type="button" id="copy">Copy the prompt</button><span id="msg" role="status" aria-live="polite"></span>
+  </div>
+
+  <p class="note">Replace the part in [brackets] with what you're trying to do. Then paste with Ctrl+V (Windows) or Command+V (Mac).</p>
+  <p class="note">Questions? Just reply to the email. Back to <a href="https://ai-made-practical.subscribepage.io/">AI Made Practical</a>.</p>
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('copy'),msg=document.getElementById('msg'),el=document.getElementById('prompt');
+  function done(ok){msg.textContent=ok?'Copied! Now paste it into ChatGPT.':'Press and hold the text above to copy it.';setTimeout(function(){msg.textContent='';},4000);}
+  function fallback(){
+    var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    done(ok);
+  }
+  btn.addEventListener('click',function(){
+    var t=el.textContent;
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){done(true);},fallback);}
+    else{fallback();}
+  });
+})();
+</script>
+</body>
+</html>
