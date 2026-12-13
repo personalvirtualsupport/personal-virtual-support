@@ -56,6 +56,10 @@ h2{font-size:26px;font-weight:400;color:var(--navy);margin:0 0 14px}
 .btn:hover{background:var(--teal)}
 @media (max-width:640px){h1{font-size:42px}.panel{padding:24px 20px}.bub{font-size:16px}.grid{grid-template-columns:1fr}.logo img{height:64px}}
 @media (prefers-reduced-motion:reduce){.cur{animation:none}html{scroll-behavior:auto}}
+#signup .ml-form-formContent{display:flex!important;flex-direction:column}
+#signup .ml-form-fieldRow:has(input[name="fields[name]"]){order:-1}
+html body #signup .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody form.ml-block-form .ml-form-embedSubmit button.primary{background:#152149!important;color:#fff!important;border:0!important;border-radius:10px!important;padding:16px 28px!important;width:auto!important;height:auto!important;font:800 18px "Open Sans",Arial,sans-serif!important;text-transform:uppercase!important}
+html body #signup .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody form.ml-block-form .ml-form-embedSubmit button.primary:hover{background:#008F8B!important}
 </style></head><body>
 <header class="hero"><div class="wrap">
 <a class="logo" href="/" aria-label="Personal Virtual Support home"><img src="/logo.png" alt="Personal Virtual Support"></a>
@@ -960,7 +964,7 @@ h2{font-size:26px;font-weight:400;color:var(--navy);margin:0 0 14px}
 
               <div class="ml-form-embedSubmit">
                 
-                  <button type="submit" class="primary">Subscribe</button>
+                  <button type="submit" class="primary">Count me in!</button>
                 
                 <button disabled="disabled" style="display: none;" type="button" class="loading">
                   <div class="ml-form-embedSubmitLoad"></div>
