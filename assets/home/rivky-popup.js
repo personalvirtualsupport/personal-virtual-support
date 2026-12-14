@@ -2,7 +2,7 @@
    Shows once after a short delay, never after the series closes, and stays away
    for 7 days once closed (30 days once clicked). Remove this file's <script> tag to switch it off. */
 (function () {
-  var KEY = 'pvs_rivky_popup', END = new Date('2027-01-01T00:00:00+02:00'), DELAY = 8000;
+  var KEY = 'pvs_rivky_popup', END = new Date('2027-01-01T00:00:00+02:00'), DELAY = 30000;
   var URL = 'https://rivkyrothenberg.com/post-sem';
   if (new Date() >= END) return;
   function get() { try { return parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) { return 0; } }
